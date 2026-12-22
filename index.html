@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campus Canteen</title>
+<link rel="manifest" href="manifest.json">
+<style>
+  body { font-family: Arial; padding: 15px; }
+  button { padding: 8px; margin: 5px 0; width: 100%; }
+</style>
+</head>
+<body>
+<h2>Campus Canteen</h2>
+<button onclick="order('Samosa', 15)">Samosa - ₹15</button>
+<button onclick="order('Dosa', 50)">Dosa - ₹50</button>
+<button onclick="order('Tea', 10)">Tea - ₹10</button>
+<h3>My Orders</h3>
+<ol id="list"></ol>
+
+<script>
+let orders = JSON.parse(localStorage.getItem("orders") || "[]");
+
+function show() {
+  document.getElementById("list").innerHTML =
+    orders.map(o => "<li>" + o + "</li>").join("");
+}
+
+function order(item, price) {
+  orders.push(item + " - ₹" + price);
+  localStorage.setItem("orders", JSON.stringify(orders));
+  show();
+}
+
+show();
+navigator.serviceWorker.register("sw.js");
+</script>
+</body>
+</html>
